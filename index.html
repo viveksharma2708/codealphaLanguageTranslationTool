@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translator - Premium Language Translation Tool</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon-wrapper">
+          <i data-lucide="globe" class="logo-icon"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Translator</h1>
+          <span class="tagline">Smart translation dashboard</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Toggle dark/light theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="translator-section">
+        <div class="translator-grid">
+          <div class="panel-card source-card" id="source-panel-card">
+            <div class="panel-header">
+              <div class="custom-dropdown" id="source-dropdown">
+                <button class="dropdown-trigger" id="source-trigger">
+                  <i data-lucide="globe" class="dropdown-globe-icon"></i>
+                  <span class="trigger-text" id="source-selected-text">Detect Language</span>
+                  <i data-lucide="chevron-down" class="chevron-icon"></i>
+                </button>
+                <div class="dropdown-menu" id="source-menu">
+                  <div class="menu-search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="source-search-input" placeholder="Search languages..." autocomplete="off">
+                  </div>
+                  <div class="menu-sections">
+                    <div class="menu-section" id="source-popular-section">
+                      <div class="menu-section-title">Popular Languages</div>
+                      <div class="popular-grid" id="source-popular-grid"></div>
+                    </div>
+                    <div class="menu-section">
+                      <div class="menu-section-title">All Languages</div>
+                      <div class="languages-list" id="source-all-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-pills" id="source-quick-pills">
+                <button class="pill active" data-lang="auto">Auto</button>
+                <button class="pill" data-lang="en">English</button>
+                <button class="pill" data-lang="es">Spanish</button>
+                <button class="pill" data-lang="fr">French</button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <textarea id="source-text" placeholder="Type or paste text here..." maxlength="5000" autofocus></textarea>
+              <button class="clear-btn-float" id="clear-btn" title="Clear text">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+
+            <div class="panel-footer">
+              <div class="footer-left">
+                <button class="icon-btn tooltip-parent" id="voice-input-btn" title="Voice Input (Speech-to-Text)">
+                  <i data-lucide="mic" class="mic-icon"></i>
+                  <span class="recording-ripple"></span>
+                  <span class="tooltip">Voice Typing</span>
+                </button>
+                <button class="icon-btn tooltip-parent" id="tts-source-btn" title="Read Aloud">
+                  <i data-lucide="volume-2"></i>
+                  <span class="tooltip">Pronounce</span>
+                </button>
+                <button class="icon-btn tooltip-parent" id="paste-btn" title="Paste Text">
+                  <i data-lucide="clipboard-paste"></i>
+                  <span class="tooltip">Paste</span>
+                </button>
+              </div>
+              <div class="footer-right">
+                <span class="char-count" id="char-counter">0 / 5000</span>
+              </div>
+            </div>
+          </div>
+          <div class="swap-action-container">
+            <button id="swap-languages-btn" class="swap-btn" title="Swap languages">
+              <i data-lucide="arrow-left-right" class="swap-icon-desktop"></i>
+              <i data-lucide="arrow-up-down" class="swap-icon-mobile"></i>
+            </button>
+          </div>
+          <div class="panel-card target-card" id="target-panel-card">
+            <div class="panel-header">
+
+              <div class="custom-dropdown" id="target-dropdown">
+                <button class="dropdown-trigger" id="target-trigger">
+                  <i data-lucide="globe" class="dropdown-globe-icon"></i>
+                  <span class="trigger-text" id="target-selected-text">Spanish</span>
+                  <i data-lucide="chevron-down" class="chevron-icon"></i>
+                </button>
+                <div class="dropdown-menu" id="target-menu">
+                  <div class="menu-search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="target-search-input" placeholder="Search languages..." autocomplete="off">
+                  </div>
+                  <div class="menu-sections">
+                    <div class="menu-section" id="target-popular-section">
+                      <div class="menu-section-title">Popular Languages</div>
+                      <div class="popular-grid" id="target-popular-grid"></div>
+                    </div>
+                    <div class="menu-section">
+                      <div class="menu-section-title">All Languages</div>
+                      <div class="languages-list" id="target-all-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-pills" id="target-quick-pills">
+                <button class="pill active" data-lang="es">Spanish</button>
+                <button class="pill" data-lang="hi">Hindi</button>
+                <button class="pill" data-lang="de">German</button>
+                <button class="pill" data-lang="zh-CN">Chinese</button>
+              </div>
+            </div>
+
+            <div class="panel-body target-body-wrapper">
+              <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+              <div class="loader-overlay" id="loader-overlay">
+                <div class="loader-spinner"></div>
+                <span class="loader-text">Translating...</span>
+              </div>
+            </div>
+
+            <div class="panel-footer">
+              <div class="footer-left">
+                <button class="icon-btn tooltip-parent" id="tts-target-btn" title="Read Aloud">
+                  <i data-lucide="volume-2"></i>
+                  <span class="tooltip">Pronounce</span>
+                </button>
+                <button class="icon-btn tooltip-parent" id="copy-btn" title="Copy Translation">
+                  <i data-lucide="copy"></i>
+                  <span class="tooltip">Copy</span>
+                </button>
+                <button class="icon-btn tooltip-parent" id="share-btn" title="Share Translation">
+                  <i data-lucide="share-2"></i>
+                  <span class="tooltip">Share</span>
+                </button>
+              </div>
+              <div class="footer-right">
+                <button class="icon-btn tooltip-parent" id="favorite-btn" title="Save to Favorites">
+                  <i data-lucide="star" class="favorite-icon"></i>
+                  <span class="tooltip">Favorite</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="dashboard-tabs-section">
+        <div class="tabs-card">
+          <div class="tabs-nav">
+            <button class="tab-nav-item active" data-tab="history">
+              <i data-lucide="history"></i>
+              <span>History</span>
+            </button>
+            <button class="tab-nav-item" data-tab="favorites">
+              <i data-lucide="star"></i>
+              <span>Favorites</span>
+            </button>
+            <button class="tab-nav-item" data-tab="file-upload">
+              <i data-lucide="file-text"></i>
+              <span>File Translator</span>
+            </button>
+          </div>
+
+          <div class="tabs-content">
+            <div class="tab-panel active" id="history-panel">
+              <div class="panel-top-bar">
+                <h3>Recent Translations</h3>
+                <button class="text-btn" id="clear-history-btn">
+                  <i data-lucide="trash-2"></i>
+                  <span>Clear All</span>
+                </button>
+              </div>
+              <div class="history-list" id="history-list-container">
+                <div class="empty-state">
+                  <i data-lucide="history" class="empty-icon"></i>
+                  <p>Your recent translations will appear here.</p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-panel" id="favorites-panel">
+              <div class="panel-top-bar">
+                <h3>Saved Translations</h3>
+                <button class="text-btn" id="clear-favorites-btn">
+                  <i data-lucide="trash-2"></i>
+                  <span>Clear All</span>
+                </button>
+              </div>
+              <div class="favorites-list" id="favorites-list-container">
+                <div class="empty-state">
+                  <i data-lucide="star" class="empty-icon"></i>
+                  <p>Save translations by clicking the star icon.</p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-panel" id="file-upload-panel">
+              <div class="file-uploader-wrapper">
+                <div class="drop-zone" id="file-drop-zone">
+                  <i data-lucide="upload-cloud" class="upload-icon"></i>
+                  <h4>Drag & Drop File Here</h4>
+                  <p class="drag-subtext">Supports text files (.txt, .md, .html, .json) up to 100KB</p>
+                  <div class="or-separator">
+                    <span>or</span>
+                  </div>
+                  <label for="file-input" class="file-select-btn">Choose File</label>
+                  <input type="file" id="file-input" accept=".txt,.md,.html,.json" style="display: none;">
+                </div>
+
+                <div class="file-status-box" id="file-status-box" style="display: none;">
+                  <div class="file-info">
+                    <i data-lucide="file-text" class="file-icon-preview"></i>
+                    <div class="file-details">
+                      <span class="file-name" id="selected-file-name">document.txt</span>
+                      <span class="file-size" id="selected-file-size">14 KB</span>
+                    </div>
+                    <button class="icon-btn remove-file-btn" id="remove-file-btn" title="Remove file">
+                      <i data-lucide="x"></i>
+                    </button>
+                  </div>
+                  <div class="file-actions">
+                    <button class="action-btn primary-btn" id="translate-file-btn">
+                      <i data-lucide="languages"></i>
+                      <span>Translate File</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="file-output-box" id="file-output-box" style="display: none;">
+                  <div class="file-output-header">
+                    <h5>Translated Document Content</h5>
+                    <div class="file-output-actions">
+                      <button class="icon-btn tooltip-parent" id="copy-file-output-btn" title="Copy Text">
+                        <i data-lucide="copy"></i>
+                        <span class="tooltip">Copy</span>
+                      </button>
+                      <button class="icon-btn tooltip-parent" id="download-file-output-btn" title="Download File">
+                        <i data-lucide="download"></i>
+                        <span class="tooltip">Download</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="file-output-body">
+                    <pre id="file-translated-text"></pre>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 Translator. Powered by Google Translate & MyMemory APIs.</p>
+      <div class="footer-links">
+        <span>Offline Pronunciation Available via WebSpeech API</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="languages.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
